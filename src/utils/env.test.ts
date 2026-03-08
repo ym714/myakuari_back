@@ -5,7 +5,6 @@ describe('validateEnv', () => {
   const originalEnv = process.env;
 
   beforeEach(() => {
-    vi.resetModules();
     process.env = { ...originalEnv };
   });
 
@@ -32,7 +31,7 @@ describe('validateEnv', () => {
     process.env.ZAI_API_KEY = 'zai-key';
     process.env.ZAI_API_BASE_URL = 'https://api.z.ai/v1';
 
-    expect(() => validateEnv()).toThrow('LINE_CHANNEL_SECRET');
+    expect(() => validateEnv()).toThrow('Missing required env: LINE_CHANNEL_SECRET');
   });
 
   it('should throw error when LINE_CHANNEL_ACCESS_TOKEN is missing', () => {
@@ -40,7 +39,7 @@ describe('validateEnv', () => {
     process.env.ZAI_API_KEY = 'zai-key';
     process.env.ZAI_API_BASE_URL = 'https://api.z.ai/v1';
 
-    expect(() => validateEnv()).toThrow('LINE_CHANNEL_ACCESS_TOKEN');
+    expect(() => validateEnv()).toThrow('Missing required env: LINE_CHANNEL_ACCESS_TOKEN');
   });
 
   it('should throw error when ZAI_API_KEY is missing', () => {
@@ -48,7 +47,7 @@ describe('validateEnv', () => {
     process.env.LINE_CHANNEL_ACCESS_TOKEN = 'test-token';
     process.env.ZAI_API_BASE_URL = 'https://api.z.ai/v1';
 
-    expect(() => validateEnv()).toThrow('ZAI_API_KEY');
+    expect(() => validateEnv()).toThrow('Missing required env: ZAI_API_KEY');
   });
 
   it('should throw error when ZAI_API_BASE_URL is missing', () => {
@@ -56,7 +55,7 @@ describe('validateEnv', () => {
     process.env.LINE_CHANNEL_ACCESS_TOKEN = 'test-token';
     process.env.ZAI_API_KEY = 'zai-key';
 
-    expect(() => validateEnv()).toThrow('ZAI_API_BASE_URL');
+    expect(() => validateEnv()).toThrow('Missing required env: ZAI_API_BASE_URL');
   });
 
   it('should allow optional OPENAI_API_KEY', () => {
@@ -69,5 +68,26 @@ describe('validateEnv', () => {
     const env = validateEnv();
 
     expect(env.OPENAI_API_KEY).toBe('openai-key');
+  });
+
+  it('should throw error when required env is empty string', () => {
+    process.env.LINE_CHANNEL_SECRET = '';
+    process.env.LINE_CHANNEL_ACCESS_TOKEN = 'test-token';
+    process.env.ZAI_API_KEY = 'zai-key';
+    process.env.ZAI_API_BASE_URL = 'https://api.z.ai/v1';
+
+    expect(() => validateEnv()).toThrow('Missing required env: LINE_CHANNEL_SECRET');
+  });
+
+  it('should work without OPENAI_API_KEY when not set', () => {
+    process.env.LINE_CHANNEL_SECRET = 'test-secret';
+    process.env.LINE_CHANNEL_ACCESS_TOKEN = 'test-token';
+    process.env.ZAI_API_KEY = 'zai-key';
+    process.env.ZAI_API_BASE_URL = 'https://api.z.ai/v1';
+    delete process.env.OPENAI_API_KEY;
+
+    const env = validateEnv();
+
+    expect(env.OPENAI_API_KEY).toBeUndefined();
   });
 });

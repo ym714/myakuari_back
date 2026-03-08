@@ -13,16 +13,16 @@ export function validateEnv(): Env {
   const ZAI_API_BASE_URL = process.env.ZAI_API_BASE_URL;
   const OPENAI_API_KEY = process.env.OPENAI_API_KEY;
 
-  if (!LINE_CHANNEL_SECRET) {
+  if (!LINE_CHANNEL_SECRET || LINE_CHANNEL_SECRET.trim() === '') {
     throw new Error('Missing required env: LINE_CHANNEL_SECRET');
   }
-  if (!LINE_CHANNEL_ACCESS_TOKEN) {
+  if (!LINE_CHANNEL_ACCESS_TOKEN || LINE_CHANNEL_ACCESS_TOKEN.trim() === '') {
     throw new Error('Missing required env: LINE_CHANNEL_ACCESS_TOKEN');
   }
-  if (!ZAI_API_KEY) {
+  if (!ZAI_API_KEY || ZAI_API_KEY.trim() === '') {
     throw new Error('Missing required env: ZAI_API_KEY');
   }
-  if (!ZAI_API_BASE_URL) {
+  if (!ZAI_API_BASE_URL || ZAI_API_BASE_URL.trim() === '') {
     throw new Error('Missing required env: ZAI_API_BASE_URL');
   }
 
