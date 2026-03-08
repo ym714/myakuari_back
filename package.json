@@ -1,6 +1,17 @@
 {
   "name": "myakuari-line-bot",
   "version": "0.1.0",
+  "description": "LINEトーク履歴をAIが分析し、関係性を診断するボット",
+  "keywords": [
+    "line",
+    "bot",
+    "ai",
+    "analysis",
+    "relationship"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
   "private": true,
   "type": "module",
   "scripts": {
