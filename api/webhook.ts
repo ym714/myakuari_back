@@ -1,11 +1,9 @@
 import { validateEnv } from '../src/utils/env.js';
 import { LineService } from '../src/services/line.service.js';
 import { AIService } from '../src/services/ai.service.js';
-import { parseLineTextFile } from '../src/services/parser.service.js';
 import { generateAnalysisPrompt } from '../src/prompts/analysis.prompt.js';
 import { logger } from '../src/utils/logger.js';
-import { middleware } from '@line/bot-sdk';
-import type { LineWebhookRequestBody } from '../src/types/index.js';
+import type { LineWebhookRequestBody, LineEvent } from '../src/types/index.js';
 
 const env = validateEnv();
 
@@ -16,10 +14,6 @@ const lineService = new LineService({
 const aiService = new AIService({
   apiKey: env.ZAI_API_KEY,
   baseURL: env.ZAI_API_BASE_URL,
-});
-
-const lineMiddleware = middleware({
-  channelSecret: env.LINE_CHANNEL_SECRET,
 });
 
 export async function POST(request: Request): Promise<Response> {
@@ -44,8 +38,12 @@ export async function POST(request: Request): Promise<Response> {
   }
 }
 
-async function handleFileMessage(event: any): Promise<void> {
+async function handleFileMessage(event: LineEvent): Promise<void> {
   try {
+    if (!event.message) {
+      throw new Error('Message is undefined');
+    }
+
     const { id: messageId, fileName, fileSize } = event.message;
     const { replyToken } = event;
 
@@ -66,9 +64,6 @@ async function handleFileMessage(event: any): Promise<void> {
 
     // Fetch file content
     const fileContent = await lineService.getMessageContent(messageId);
-
-    // Parse LINE text file
-    const parsedData = parseLineTextFile(fileContent);
 
     // Generate AI prompt
     const prompt = generateAnalysisPrompt(fileContent);

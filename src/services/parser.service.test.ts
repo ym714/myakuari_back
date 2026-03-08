@@ -1,6 +1,5 @@
 import { describe, it, expect } from 'vitest';
 import { parseLineTextFile } from './parser.service.js';
-import type { LineMessage } from '../types/index.js';
 
 describe('parseLineTextFile', () => {
   it('should parse standard LINE export format', () => {
