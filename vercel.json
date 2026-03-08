@@ -1,0 +1,16 @@
+{
+  "functions": {
+    "api/**/*.ts": {
+      "runtime": "nodejs20.x",
+      "memory": 1024,
+      "maxDuration": 60
+    }
+  },
+  "env": {
+    "LINE_CHANNEL_SECRET": "@line_channel_secret",
+    "LINE_CHANNEL_ACCESS_TOKEN": "@line_channel_access_token",
+    "ZAI_API_KEY": "@zai_api_key",
+    "ZAI_API_BASE_URL": "@zai_api_base_url",
+    "OPENAI_API_KEY": "@openai_api_key"
+  }
+}
